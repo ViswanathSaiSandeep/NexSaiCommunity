@@ -6,6 +6,7 @@ import logo from '../assets/NexSai Logo.png';
 const navLinks = [
   { name: 'Home', href: '#home', id: 'home' },
   { name: 'About', href: '#about', id: 'about' },
+  { name: 'Products', href: '#products', id: 'products' },
   { name: 'Focus Areas', href: '#focus-areas', id: 'focus-areas' },
   { name: 'Videos', href: '#videos', id: 'videos' },
   { name: 'Founder', href: '#founder', id: 'founder' },
@@ -40,6 +41,7 @@ export default function Navbar({ theme, setTheme }) {
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -77,7 +79,7 @@ export default function Navbar({ theme, setTheme }) {
             onClick={(e) => handleLinkClick(e, '#home')} 
             aria-label="NEXSAI Community - Nexsaicommunity" 
             title="NEXSAI Community (Nexsaicommunity)" 
-            style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none', flexShrink: 0 }}
           >
             <img 
               src={logo} 
@@ -89,14 +91,15 @@ export default function Navbar({ theme, setTheme }) {
               fontSize: '1.25rem', 
               color: 'var(--text-primary)', 
               letterSpacing: '-0.5px',
-              fontFamily: "'Outfit', sans-serif" 
+              fontFamily: "'Outfit', sans-serif",
+              whiteSpace: 'nowrap'
             }}>
               NEXSAI <span style={{ color: 'var(--accent-blue)', fontWeight: 500 }}>Community</span>
             </span>
           </a>
 
           {/* Desktop Nav Links */}
-          <ul style={{ display: 'flex', listStyle: 'none', gap: '2rem', alignItems: 'center', margin: 0, padding: 0 }} className="desktop-nav">
+          <ul style={{ display: 'flex', listStyle: 'none', gap: 'clamp(0.9rem, 1.55vw, 1.65rem)', alignItems: 'center', margin: 0, padding: 0 }} className="desktop-nav">
             {navLinks.map((link) => (
               <li key={link.name}>
                 <a
@@ -106,7 +109,8 @@ export default function Navbar({ theme, setTheme }) {
                     color: activeSection === link.id ? 'var(--text-primary)' : 'var(--text-secondary)',
                     textDecoration: 'none',
                     fontWeight: 500,
-                    fontSize: '0.95rem',
+                    fontSize: '0.92rem',
+                    whiteSpace: 'nowrap',
                     transition: 'var(--transition-fast)',
                     position: 'relative',
                     padding: '0.5rem 0'
@@ -167,6 +171,7 @@ export default function Navbar({ theme, setTheme }) {
                   y1="6"
                   x2="21"
                   y2="6"
+                  initial={{ x1: 3, y1: 6, x2: 21, y2: 6 }}
                   animate={isOpen ? { x1: 5, y1: 5, x2: 19, y2: 19 } : { x1: 3, y1: 6, x2: 21, y2: 6 }}
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 />
@@ -175,6 +180,7 @@ export default function Navbar({ theme, setTheme }) {
                   y1="12"
                   x2="21"
                   y2="12"
+                  initial={{ opacity: 1 }}
                   animate={isOpen ? { opacity: 0 } : { opacity: 1 }}
                   transition={{ duration: 0.2 }}
                 />
@@ -183,6 +189,7 @@ export default function Navbar({ theme, setTheme }) {
                   y1="18"
                   x2="21"
                   y2="18"
+                  initial={{ x1: 3, y1: 18, x2: 21, y2: 18 }}
                   animate={isOpen ? { x1: 5, y1: 19, x2: 19, y2: 5 } : { x1: 3, y1: 18, x2: 21, y2: 18 }}
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 />
@@ -251,7 +258,7 @@ export default function Navbar({ theme, setTheme }) {
       </AnimatePresence>
 
       <style>{`
-        @media (max-width: 768px) {
+        @media (max-width: 960px) {
           .desktop-nav {
             display: none !important;
           }

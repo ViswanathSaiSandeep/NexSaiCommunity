@@ -4,6 +4,7 @@ import { FiArrowUp } from 'react-icons/fi';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
+import Products from './components/Products';
 import FocusAreas from './components/FocusAreas';
 import YoutubeShowcase from './components/YoutubeShowcase';
 import Founder from './components/Founder';
@@ -131,6 +132,7 @@ export default function App() {
       setIsTerms(checkIsTermsRoute());
       setIsDeleteAccount(checkIsDeleteAccountRoute());
       setIsNexsaiOne(checkIsNexsaiOneRoute());
+      setShowScrollBtn(window.scrollY > 600);
     };
 
     window.addEventListener('popstate', handleLocationChange);
@@ -140,6 +142,56 @@ export default function App() {
       window.removeEventListener('hashchange', handleLocationChange);
     };
   }, []);
+
+  useEffect(() => {
+    if (!isDeleteAccount && !isTerms && !isPrivacyPolicy && !isNexsaiOne) {
+      const title = 'NEXSAI Community - Latest Tech News & AI Guides';
+      const description =
+        'NEXSAI Community brings you breaking technology news, AI tools, hands-on tutorials, and NEXSAI One — our all-in-one AI app featuring PARIS AI, NEX credits, NEXSAI News, Tools, Labs, Prompts, Learn, and Streaks.';
+      const keywords =
+        'NEXSAI, NEXSAI Community, NEXSAI One, nexsai one, nexsaione, PARIS AI, NEX credits, NEXSAI News, NEXSAI Tools, NEXSAI Labs, NEXSAI Prompts, NEXSAI Learn, NEXSAI Streak, AI learning app, AI tools directory, prompt engineering vault, AI labs, Android AI app, Tech News, Artificial Intelligence';
+      const canonicalUrl = 'https://nexsaicommunity.netlify.app/';
+
+      document.title = title;
+
+      const setMetaTag = (selector, attrName, attrValue, content) => {
+        let tag = document.querySelector(selector);
+        if (!tag) {
+          tag = document.createElement('meta');
+          tag.setAttribute(attrName, attrValue);
+          document.head.appendChild(tag);
+        }
+        tag.setAttribute('content', content);
+      };
+
+      setMetaTag('meta[name="description"]', 'name', 'description', description);
+      setMetaTag('meta[name="keywords"]', 'name', 'keywords', keywords);
+      setMetaTag('meta[property="og:title"]', 'property', 'og:title', title);
+      setMetaTag('meta[property="og:description"]', 'property', 'og:description', description);
+      setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+
+      let canonicalLink = document.querySelector('link[rel="canonical"]');
+      if (!canonicalLink) {
+        canonicalLink = document.createElement('link');
+        canonicalLink.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalLink);
+      }
+      canonicalLink.setAttribute('href', canonicalUrl);
+    }
+  }, [isDeleteAccount, isTerms, isPrivacyPolicy, isNexsaiOne]);
+
+  const navigateTo = (path) => {
+    if (typeof window === 'undefined') return;
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, '', path);
+    }
+    setIsPrivacyPolicy(checkIsPrivacyPolicyRoute());
+    setIsTerms(checkIsTermsRoute());
+    setIsDeleteAccount(checkIsDeleteAccountRoute());
+    setIsNexsaiOne(checkIsNexsaiOneRoute());
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    setShowScrollBtn(false);
+  };
 
   useEffect(() => {
     const handleScrollBtnVisibility = () => {
@@ -188,7 +240,7 @@ export default function App() {
   if (isNexsaiOne) {
     return (
       <Suspense fallback={<div style={{ minHeight: '100vh', backgroundColor: 'var(--bg-primary)' }} />}>
-        <NexsaiOnePage theme={theme} setTheme={setTheme} />
+        <NexsaiOnePage theme={theme} setTheme={setTheme} onNavigate={navigateTo} />
       </Suspense>
     );
   }
@@ -202,6 +254,7 @@ export default function App() {
       <main style={{ flexGrow: 1 }}>
         <Hero />
         <About />
+        <Products onNavigate={navigateTo} />
         <FocusAreas />
         <YoutubeShowcase />
         <Founder />

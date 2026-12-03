@@ -31,6 +31,7 @@ export default function Footer() {
   const quickLinks = [
     { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
+    { name: 'Products', href: '#products' },
     { name: 'Focus Areas', href: '#focus-areas' },
     { name: 'Videos', href: '#videos' },
     { name: 'Founder', href: '#founder' },
