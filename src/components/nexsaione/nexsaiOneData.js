@@ -277,10 +277,10 @@ export const SUBSCRIPTION_PLANS = [
 ];
 
 export const TOPUP_PACKS = [
-  { id: 'pack_50', credits: 50, price: '₹29', rate: '₹0.58 / NEX' },
-  { id: 'pack_100', credits: 100, price: '₹69', rate: '₹0.69 / NEX' },
-  { id: 'pack_250', credits: 250, price: '₹149', rate: '₹0.60 / NEX' },
-  { id: 'pack_500', credits: 500, price: '₹249', rate: '₹0.50 / NEX' }
+  { id: 'pack_50', credits: 50, price: '₹39' },
+  { id: 'pack_100', credits: 100, price: '₹69' },
+  { id: 'pack_250', credits: 250, price: '₹179' },
+  { id: 'pack_500', credits: 500, price: '₹349' }
 ];
 
 export const FAQ_ITEMS = [
@@ -302,7 +302,7 @@ export const FAQ_ITEMS = [
   {
     id: 'plans-coming-soon',
     q: 'When do Spark, Pro, and Top-Up packs launch?',
-    a: 'Paid plans (Spark ₹49, Pro ₹99) and lifetime Top-Up packs (₹29 to ₹249) are marked Coming Soon in-app during the launch offer and will bill in INR via Google Play.'
+    a: 'Paid plans (Spark ₹49, Pro ₹99) and lifetime Top-Up packs (₹39 to ₹349) are marked Coming Soon in-app during the launch offer and will bill in INR via Google Play.'
   },
   {
     id: 'referrals-streak',

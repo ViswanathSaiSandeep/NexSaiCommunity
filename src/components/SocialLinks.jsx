@@ -71,7 +71,7 @@ export default function SocialLinks({ theme }) {
     {
       name: 'Facebook',
       handle: '@nexsaicommunity',
-      url: 'https://facebook.com/nexsaicommunity',
+      url: 'https://www.facebook.com/profile.php?id=61590656937726',
       icon: <FaFacebookF size={20} />,
       color: '#1877F2',
       prominent: false,

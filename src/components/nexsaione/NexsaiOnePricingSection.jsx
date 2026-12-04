@@ -63,7 +63,6 @@ export default function NexsaiOnePricingSection() {
                   <strong className="ns-num">{pack.credits} NEX</strong>
                 </div>
                 <div className="ns-topup-price ns-num">{pack.price}</div>
-                <div className="ns-topup-rate ns-num">{pack.rate}</div>
               </RevealStaggerItem>
             ))}
           </RevealStagger>

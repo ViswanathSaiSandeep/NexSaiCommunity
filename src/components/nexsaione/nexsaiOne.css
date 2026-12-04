@@ -172,7 +172,6 @@
 .ns-btn-primary {
   background-color: #2563EB;
   color: #FFFFFF;
-  box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.55);
 }
 
 .ns-btn-primary:hover {
@@ -262,7 +261,7 @@
 }
 
 [data-theme="dark"] .ns-logo-adaptive {
-  filter: brightness(0) invert(1);
+  filter: none;
 }
 
 .ns-brand-name {
@@ -422,8 +421,12 @@
   transform: translateX(-50%);
 }
 
+[data-theme="dark"] .ns-hero {
+  background: var(--ns-bg);
+}
+
 [data-theme="dark"] .ns-hero-sky {
-  background: radial-gradient(closest-side, rgba(37, 99, 235, 0.24) 22%, rgba(9, 9, 11, 0) 100%);
+  display: none;
 }
 
 .ns-hero-copy {
@@ -682,17 +685,7 @@
 }
 
 .ns-companion-aura {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.ns-aura-cobalt {
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.14) 0%, transparent 72%);
-}
-
-.ns-aura-gold {
-  background: radial-gradient(circle, rgba(245, 158, 11, 0.16) 0%, transparent 72%);
+  display: none;
 }
 
 .ns-companion-img {

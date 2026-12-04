@@ -24,7 +24,7 @@ export default function Footer() {
         </svg>
       )
     },
-    { name: 'Facebook', url: 'https://facebook.com/nexsaicommunity', icon: <FaFacebookF size={18} /> },
+    { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61590656937726', icon: <FaFacebookF size={18} /> },
     { name: 'WhatsApp', url: 'https://whatsapp.com/channel/0029Vb80VTu2Jl8HRTu7ig1K', icon: <FaWhatsapp size={18} /> }
   ];
 

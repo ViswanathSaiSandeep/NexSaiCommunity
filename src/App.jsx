@@ -17,6 +17,29 @@ const NexsaiLegal = lazy(() => import('./components/NexsaiLegal'));
 const NexsaiTerms = lazy(() => import('./components/NexsaiTerms'));
 const NexsaiAccountDeletion = lazy(() => import('./components/NexsaiAccountDeletion'));
 const NexsaiOnePage = lazy(() => import('./components/NexsaiOnePage'));
+const SocialHubPage = lazy(() => import('./components/SocialHubPage'));
+
+const checkIsSocialHubRoute = () => {
+  if (typeof window === 'undefined') return false;
+  const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+  const hash = window.location.hash.toLowerCase().replace(/\/+$/, '');
+
+  return (
+    path === '/social' ||
+    path === '/socials' ||
+    path === '/links' ||
+    path === '/linktree' ||
+    path === '/nexsaicommunity/social' ||
+    path.endsWith('/social') ||
+    path.endsWith('/socials') ||
+    path.endsWith('/links') ||
+    path.endsWith('/linktree') ||
+    hash === '#/social' ||
+    hash === '#/socials' ||
+    hash === '#/links' ||
+    hash === '#/linktree'
+  );
+};
 
 const checkIsNexsaiOneRoute = () => {
   if (typeof window === 'undefined') return false;
@@ -117,6 +140,7 @@ export default function App() {
   const [isTerms, setIsTerms] = useState(() => checkIsTermsRoute());
   const [isDeleteAccount, setIsDeleteAccount] = useState(() => checkIsDeleteAccountRoute());
   const [isNexsaiOne, setIsNexsaiOne] = useState(() => checkIsNexsaiOneRoute());
+  const [isSocialHub, setIsSocialHub] = useState(() => checkIsSocialHubRoute());
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('theme') || 'light';
   });
@@ -132,6 +156,7 @@ export default function App() {
       setIsTerms(checkIsTermsRoute());
       setIsDeleteAccount(checkIsDeleteAccountRoute());
       setIsNexsaiOne(checkIsNexsaiOneRoute());
+      setIsSocialHub(checkIsSocialHubRoute());
       setShowScrollBtn(window.scrollY > 600);
     };
 
@@ -144,7 +169,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (!isDeleteAccount && !isTerms && !isPrivacyPolicy && !isNexsaiOne) {
+    if (!isDeleteAccount && !isTerms && !isPrivacyPolicy && !isNexsaiOne && !isSocialHub) {
       const title = 'NEXSAI Community - Latest Tech News & AI Guides';
       const description =
         'NEXSAI Community brings you breaking technology news, AI tools, hands-on tutorials, and NEXSAI One — our all-in-one AI app featuring PARIS AI, NEX credits, NEXSAI News, Tools, Labs, Prompts, Learn, and Streaks.';
@@ -178,7 +203,7 @@ export default function App() {
       }
       canonicalLink.setAttribute('href', canonicalUrl);
     }
-  }, [isDeleteAccount, isTerms, isPrivacyPolicy, isNexsaiOne]);
+  }, [isDeleteAccount, isTerms, isPrivacyPolicy, isNexsaiOne, isSocialHub]);
 
   const navigateTo = (path) => {
     if (typeof window === 'undefined') return;
@@ -189,6 +214,7 @@ export default function App() {
     setIsTerms(checkIsTermsRoute());
     setIsDeleteAccount(checkIsDeleteAccountRoute());
     setIsNexsaiOne(checkIsNexsaiOneRoute());
+    setIsSocialHub(checkIsSocialHubRoute());
     window.scrollTo({ top: 0, behavior: 'instant' });
     setShowScrollBtn(false);
   };
@@ -241,6 +267,14 @@ export default function App() {
     return (
       <Suspense fallback={<div style={{ minHeight: '100vh', backgroundColor: 'var(--bg-primary)' }} />}>
         <NexsaiOnePage theme={theme} setTheme={setTheme} onNavigate={navigateTo} />
+      </Suspense>
+    );
+  }
+
+  if (isSocialHub) {
+    return (
+      <Suspense fallback={<div style={{ minHeight: '100vh', backgroundColor: 'var(--bg-primary)' }} />}>
+        <SocialHubPage theme={theme} setTheme={setTheme} onNavigate={navigateTo} />
       </Suspense>
     );
   }
